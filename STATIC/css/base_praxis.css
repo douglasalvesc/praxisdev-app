@@ -1,0 +1,80 @@
+/* Estilos que se aplicarão a todo o site */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #1f2937;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-box {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #2dd4bf, #10b981);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #2dd4bf, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-link-custom {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.nav-link-custom:hover {
+    color: #fff;
+}
+
+.nav-link-active {
+    color: #2dd4bf;
+    border-bottom: 2px solid #2dd4bf;
+    padding-bottom: 4px;
+}
+
+.btn-login {
+    color: #d1d5db;
+    background: transparent;
+    border: none;
+    transition: color 0.3s;
+}
+
+.btn-login:hover {
+    color: #fff;
+}
+
+.btn-signup {
+    background: linear-gradient(90deg, #14b8a6, #10b981);
+    border: none;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-signup:hover {
+    box-shadow: 0 10px 25px rgba(45, 212, 191, 0.5);
+}

@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Explore Projetos - PraxisDev{% endblock %}
+
+{% block css_local %}
+    <link rel="stylesheet" href="{% static 'css/explore_projects.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+
+<section class="hero-section">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-blob-1"></div>
+    <div class="hero-blob-2"></div>
+    
+    <div class="container position-relative">
+        <div class="text-center mb-5">
+            <h1 class="hero-title">
+                <span class="hero-gradient-text">PraxisDev</span>
+            </h1>
+            <p class="hero-subtitle mx-auto" style="max-width: 42rem;">
+                Aprenda desenvolvimento criando projetos reais. Escolha, desenvolva e evolua suas habilidades.
+            </p>
+        </div>
+        
+        <form method="GET" action="{% url 'listar-projetos' %}" class="search-container position-relative">
+            <i class="fas fa-search search-icon"></i>
+            <input
+                type="text"
+                name="busca"
+                class="search-input"
+                placeholder="Buscar projetos por nome, tecnologia ou descrição..."
+                value="{{ filtro_ativo_busca }}"
+            />
+        </form>
+    </div>
+</section>
+
+<section class="container filter-section">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+        <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-filter text-secondary"></i>
+            <span class="text-secondary fw-medium">Filtrar por:</span>
+        </div>
+        
+        <div class="d-flex gap-2 flex-wrap" id="categoryFilters">
+            <a href="{% url 'listar-projetos' %}?categoria=Todos&dificuldade={{ filtro_ativo_dificuldade }}" 
+               class="filter-btn btn {% if filtro_ativo_categoria == 'Todos' %}active{% endif %}">Todos</a>
+            {% for categoria in categorias %}
+            <a href="{% url 'listar-projetos' %}?categoria={{ categoria.nome }}&dificuldade={{ filtro_ativo_dificuldade }}" 
+               class="filter-btn btn {% if filtro_ativo_categoria == categoria.nome %}active{% endif %}">{{ categoria.nome }}</a>
+            {% endfor %}
+        </div>
+
+        <div style="height: 1.5rem; width: 1px; background-color: #1f2937;"></div>
+
+        <div class="d-flex gap-2 flex-wrap" id="difficultyFilters">
+            <a href="{% url 'listar-projetos' %}?categoria={{ filtro_ativo_categoria }}&dificuldade=Todos" 
+               class="filter-btn btn {% if filtro_ativo_dificuldade == 'Todos' %}active{% endif %}">Todos</a>
+            {% for value, label in dificuldades %}
+            <a href="{% url 'listar-projetos' %}?categoria={{ filtro_ativo_categoria }}&dificuldade={{ value }}" 
+               class="filter-btn btn {% if filtro_ativo_dificuldade == value %}active{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="container pb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <i class="fas fa-chart-line text-info fs-4"></i>
+            <h2 class="fs-2 fw-bold mb-0">Projetos em Destaque</h2>
+        </div>
+        <div class="text-secondary">
+            <span id="projectCount">{{ lista_projetos.count }}</span> projetos encontrados
+        </div>
+    </div>
+
+    <div class="row g-4" id="projectsContainer">
+        {% for projeto in lista_projetos %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="project-card">
+                <div class="project-image {{ projeto.classe_css_imagem }}">
+                    <span class="difficulty-badge difficulty-{{ projeto.dificuldade }}">
+                        {{ projeto.dificuldade }}
+                    </span>
+                    <span class="category-badge">
+                        {{ projeto.categoria.nome }}
+                    </span>
+                </div>
+
+                <div class="p-4">
+                    <h3 class="project-title">{{ projeto.titulo }}</h3>
+                    <p class="project-description">{{ projeto.descricao }}</p>
+
+                    <div class="mb-3">
+                        {% for tec in projeto.tecnologias.all %}
+                        <span class="project-tag">{{ tec.nome }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="project-stats">
+                        <div class="d-flex gap-3">
+                            <div class="stat-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span>{{ projeto.etapas }} etapas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-start-project">
+                        Começar Projeto
+                        <i class="fas fa-chevron-right chevron-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-search-minus fa-3x text-secondary mb-3"></i>
+                <h4 class="text-white">Nenhum projeto encontrado</h4>
+                <p class="text-secondary">Tente ajustar seus filtros para encontrar o que procura.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <div class="stat-number">{{ total_projetos }}+</div>
+                    <div class="stat-label">Projetos Disponíveis</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <div class="stat-number">50k+</div>
+                    <div class="stat-label">Desenvolvedores</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <div class="stat-number">30+</div>
+                    <div class="stat-label">Tecnologias</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <div class="stat-number">100k+</div>
+                    <div class="stat-label">Projetos Concluídos</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
