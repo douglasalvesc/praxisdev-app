@@ -1,35 +1,22 @@
-# Ambientes Virtuais
-# Ignora a pasta do ambiente virtual para não enviar pacotes instalados.
 venv/
 env/
 .env
 
-# Banco de Dados
-# Ignora o banco de dados de desenvolvimento.
 db.sqlite3
 *.sqlite3
 
-# Cache do Python
-# Ignora arquivos compilados e caches gerados pelo Python.
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Arquivos de IDEs e Editores
-# Ignora configurações específicas do seu editor de código.
 .vscode/
 .idea/
 *.swp
 
-# Arquivos de Sistema Operacional
 .DS_Store
 Thumbs.db
 
-# Arquivos de Mídia (Uploads de Usuário)
-# Se você tiver uma pasta para uploads, adicione-a aqui.
 media/
 
-# Arquivos Estáticos Coletados
-# Ignora a pasta gerada pelo comando 'collectstatic'.
 staticfiles/
