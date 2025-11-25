@@ -1,0 +1,27 @@
+body {
+  background-color: #e9e9e9; 
+  position: relative; 
+  overflow-x: hidden; 
+}
+
+.blob1 {
+  position: absolute;
+  top: -50px;
+  left: -50px;
+  z-index: -1; 
+  opacity: 0.6;
+}
+
+.blob2 {
+  position: absolute;
+  bottom: -50px;
+  right: -50px;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.btn-light {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+  color: #333;
+}
