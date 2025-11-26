@@ -1,0 +1,35 @@
+{% extends 'autenticacao/base_autenticacao.html' %}
+
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            {{ form.username }}
+        </div>
+        <div class="text-danger small">{{ form.username.errors }}</div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            {{ form.email }}
+        </div>
+        <div class="text-danger small">{{ form.email.errors }}</div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            {{ form.password1 }}
+        </div>
+        <div class="text-danger small">{{ form.password1.errors }}</div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            {{ form.password2 }}
+        </div>
+        <div class="text-danger small">{{ form.password2.errors }}</div>
+
+        <button type="submit" class="btn btn-success w-100">CADASTRAR</button>
+    </form>
+    <p class="mb-4">Já tem uma conta? <a href="auth/cadastro" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Criar Conta</a></p>
+    
+{% endblock %}
