@@ -6,7 +6,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     
     path('', IndexView.as_view(), name='home'),
-    path('login/', include('usuario.urls'), name='login'),
-    path('auth/', include('usuario.urls'), name='cadastro'),
+    path('auth/', include('usuario.urls')),
     path('projetos/', include('projetos.urls')),
 ]

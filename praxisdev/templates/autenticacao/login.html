@@ -1,5 +1,26 @@
 {% extends 'autenticacao/base_autenticacao.html' %}
 
 {% block content %}
-    
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            {{ form.username }}
+        </div>
+
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            {{ form.password }}
+        </div>
+
+        {% if form.errors %}
+            <div class="alert alert-danger py-2 small">
+                Usuário ou senha incorretos.
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-success w-100">ENTRAR</button>
+        <p class="mb-4">Não tem uma conta? <a href="{% url 'cadastro' %}" class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">Criar Conta</a></p>
+    </form>
 {% endblock %}

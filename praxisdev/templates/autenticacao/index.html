@@ -4,7 +4,7 @@
 <p class="mb-4">Plataforma de aprendizado baseado em projetos.</p>
 
     <div class="d-grid gap-2 col-6 mx-auto">
-      <a href="auth/cadastro" class="btn btn-success btn-lg">CRIAR CONTA</a>
-      <a href="auth/login" class="btn btn-light btn-lg">LOGIN</a>
+      <a href="{% url 'cadastro' %}" class="btn btn-success btn-lg">CRIAR CONTA</a>
+      <a href="{% url 'login' %}" class="btn btn-light btn-lg">LOGIN</a>
     </div>
 {% endblock %}
