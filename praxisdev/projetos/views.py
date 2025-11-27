@@ -125,7 +125,6 @@ def enviar_solucao(request, pk):
 
 @login_required
 def votar_solucao(request, pk):
-    # View para AJAX
     if request.method == 'POST':
         solucao = get_object_or_404(Solucao, pk=pk)
         if request.user in solucao.votos.all():

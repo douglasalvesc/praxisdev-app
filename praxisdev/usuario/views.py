@@ -44,8 +44,7 @@ class RegisterAPIView(generics.CreateAPIView):
 
 class CustomLoginAPI(ObtainAuthToken):
     def post(self, request, *args, **kwargs):
-        serializer = self.serializer_class(data=request.data,
-                                           context={'request': request})
+        serializer = self.serializer_class(data=request.data,context={'request': request})
         serializer.is_valid(raise_exception=True)
         user = serializer.validated_data['user']
         
@@ -62,6 +61,5 @@ class LogoutAPIView(APIView):
     permission_classes = (IsAuthenticated,)
 
     def post(self, request):
-        # Apaga o token do usuário que fez a requisição
         request.user.auth_token.delete()
         return Response(status=status.HTTP_200_OK)

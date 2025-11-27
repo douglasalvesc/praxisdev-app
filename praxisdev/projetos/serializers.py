@@ -12,10 +12,8 @@ class TecnologiaSerializer(serializers.ModelSerializer):
         fields = ['id', 'nome']
 
 class ProjetoSerializer(serializers.ModelSerializer):
-    # Nested serializers para trazer os nomes em vez de apenas IDs
     categoria = CategoriaSerializer(read_only=True)
     tecnologias = TecnologiaSerializer(many=True, read_only=True)
-    # Campo calculado para a imagem (garante URL completa)
     imagem_url = serializers.SerializerMethodField()
 
     class Meta:
@@ -30,7 +28,7 @@ class ProjetoSerializer(serializers.ModelSerializer):
         return None
     
 class SolucaoSerializer(serializers.ModelSerializer):
-    usuario_nome = serializers.ReadOnlyField(source='usuario.username') # Para mostrar o nome
+    usuario_nome = serializers.ReadOnlyField(source='usuario.username') 
 
     class Meta:
         model = Solucao
