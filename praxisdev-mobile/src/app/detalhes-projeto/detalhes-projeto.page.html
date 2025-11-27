@@ -1,0 +1,94 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/explorar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="projeto" class="ion-padding-bottom">
+
+  <div class="hero-img" [style.backgroundImage]="'url(' + (projeto.imagem_url || 'assets/placeholder.png') + ')'"
+    style="height: 200px; background-size: cover; background-position: center; background-color: #ddd;">
+  </div>
+
+  <div class="ion-padding">
+
+    <h1 class="project-title">{{ projeto.titulo }}</h1>
+
+    <div class="badges">
+      <ion-badge color="medium">{{ projeto.categoria?.nome }}</ion-badge>
+      <ion-badge [color]="getCorDificuldade(projeto.dificuldade)">{{ projeto.dificuldade }}</ion-badge>
+    </div>
+
+    <ion-segment [(ngModel)]="segmento" class="mt-4 mb-3 custom-segment">
+      <ion-segment-button value="sobre">
+        <ion-label>Sobre</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="solucoes">
+        <ion-label>Soluções</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="segmento === 'sobre'" class="animate__animated animate__fadeIn">
+
+      <p class="text-justify">{{ projeto.descricao }}</p>
+
+      <div class="req-box">
+        <h4><ion-icon name="list-outline"></ion-icon> Requisitos</h4>
+        <p>{{ projeto.requisitos || 'Sem requisitos listados.' }}</p>
+      </div>
+
+      <h4 class="mt-4" style="color: #333;">Tecnologias</h4>
+      <div class="techs">
+        <ion-chip *ngFor="let tec of projeto.tecnologias" color="primary" outline="true">
+          {{ tec.nome }}
+        </ion-chip>
+      </div>
+    </div>
+
+    <div *ngIf="segmento === 'solucoes'" class="animate__animated animate__fadeIn">
+
+      <ion-button expand="block" fill="outline" (click)="modalAberto = true" class="mb-4 btn-outline-dark">
+        <ion-icon slot="start" name="logo-github"></ion-icon>
+        Enviar Minha Solução
+      </ion-button>
+
+      <ion-list style="background: transparent;">
+        <ion-item *ngFor="let solucao of projeto.solucoes" lines="none">
+          <ion-avatar slot="start"
+            style="background: #333; color: white; display:flex; justify-content:center; align-items:center;">
+            {{ solucao.usuario_nome.charAt(0).toUpperCase() }}
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ solucao.usuario_nome }}</h2>
+            <p>Enviado em {{ solucao.data_envio | date:'shortDate' }}</p>
+          </ion-label>
+          <ion-button slot="end" fill="clear" [href]="solucao.github_url" target="_blank" color="dark">
+            <ion-icon name="open-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <div *ngIf="!projeto.solucoes?.length" class="text-center text-muted mt-5">
+          <p>Nenhuma solução enviada ainda.</p>
+        </div>
+      </ion-list>
+    </div>
+
+  </div>
+</ion-content>
+
+<ion-modal [isOpen]="modalAberto" (didDismiss)="modalAberto = false">
+  <ng-template>
+    <ion-header><ion-toolbar><ion-title>Enviar Solução</ion-title> <ion-buttons slot="end"><ion-button
+            (click)="modalAberto=false">Fechar</ion-button></ion-buttons></ion-toolbar></ion-header>
+    <ion-content class="ion-padding">
+      <p style="color: #333;">Cole o link do seu repositório GitHub:</p>
+      <ion-item>
+        <ion-input [(ngModel)]="linkGithub" placeholder="https://github.com/..." style="color: #333;"></ion-input>
+      </ion-item>
+      <ion-button expand="block" class="mt-4" color="success" (click)="enviarSolucao()">Enviar</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>

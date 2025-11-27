@@ -1,1 +1,26 @@
+.custom-tab-bar {
+    /* Força o fundo branco */
+    --background: #ffffff !important;
+    background: #ffffff !important;
+    
+    /* Borda superior sutil */
+    border-top: 1px solid #f0f0f0;
+}
 
+ion-tab-button {
+    /* Cor do ícone INATIVO (Cinza) */
+    --color: #999999 !important;
+    color: #999999 !important;
+    
+    /* Cor do ícone ATIVO (Verde) */
+    --color-selected: #2F9E44 !important;
+    
+    ion-icon {
+        font-size: 24px;
+        margin-bottom: 2px;
+    }
+    
+    /* Garante fundo branco nos botões também */
+    --background: #ffffff !important; 
+    background: #ffffff !important;
+}

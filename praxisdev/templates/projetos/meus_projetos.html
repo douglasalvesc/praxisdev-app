@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}Meus Projetos - {{ block.super }}{% endblock %}
+
+{% block css_local %}
+<link rel="stylesheet" href="{% static 'css/explorar_projetos.css' %}">
+{% endblock %}
+
+{% block conteudo %}
+<div class="container my-5">
+    <h1 class="mb-4">Meus Projetos</h1>
+
+    {% if projetos %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for projeto in projetos %}
+        <div class="col">
+            <div class="card h-100 card-projeto">
+                <a href="{% url 'detalhes-projeto' projeto.id %}">
+                    {% if projeto.imagem_capa %}
+                    <img src="{{ projeto.imagem_capa.url }}" class="card-img-top" alt="Capa do Projeto {{ projeto.titulo }}">
+                    {% else %}
+                    <img src="{% static 'imagens/placeholder.png' %}" class="card-img-top" alt="Capa do Projeto {{ projeto.titulo }}">
+                    {% endif %}
+                </a>
+                <div class="card-body">
+                    <h5 class="card-title">{{ projeto.titulo }}</h5>
+                    <p class="card-text">{{ projeto.descricao|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary">{{ projeto.categoria.nome }}</span>
+                        <span class="text-muted">{{ projeto.data_criacao|date:"d/m/Y" }}</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'detalhes-projeto' projeto.id %}" class="btn btn-primary">Ver Detalhes</a>
+                        <div class="btn-group">
+                            <a href="{% url 'editar-projeto' projeto.pk %}" class="btn btn-outline-warning w-100">Editar</a>
+                            <a href="{% url 'excluir-projeto' projeto.pk %}" class="btn btn-outline-danger w-100">Excluir</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center">
+        <p>Você ainda não criou nenhum projeto.</p>
+        <a href="{% url 'criar-projeto' %}" class="btn btn-success">Criar meu primeiro projeto</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

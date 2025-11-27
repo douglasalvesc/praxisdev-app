@@ -3,34 +3,36 @@ import { TabsPage } from './tabs.page';
 
 export const routes: Routes = [
   {
-    path: 'tabs',
+    path: '',
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadComponent: () =>
-          import('../tab1/tab1.page').then((m) => m.Tab1Page),
+        path: 'explorar',
+        loadComponent: () => import('../explorar/explorar.page').then(m => m.ExplorarPage),
       },
       {
-        path: 'tab2',
-        loadComponent: () =>
-          import('../tab2/tab2.page').then((m) => m.Tab2Page),
+        path: 'criar',
+        loadComponent: () => import('../criar-projeto/criar-projeto.page').then(m => m.CriarProjetoPage),
+      },
+      // NOVA ROTA DE EDIÇÃO (Aponta para CriarProjetoPage)
+      {
+        path: 'editar/:id',
+        loadComponent: () => import('../criar-projeto/criar-projeto.page').then(m => m.CriarProjetoPage),
+      },
+      // SUBSTITUÍDO: Perfil -> Meus Projetos
+      {
+        path: 'meus-projetos',
+        loadComponent: () => import('../meus-projetos/meus-projetos.page').then(m => m.MeusProjetosPage),
       },
       {
-        path: 'tab3',
-        loadComponent: () =>
-          import('../tab3/tab3.page').then((m) => m.Tab3Page),
+        path: 'projeto/:id',
+        loadComponent: () => import('../detalhes-projeto/detalhes-projeto.page').then(m => m.DetalhesProjetoPage)
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/app/explorar',
         pathMatch: 'full',
       },
     ],
-  },
-  {
-    path: '',
-    redirectTo: '/tabs/tab1',
-    pathMatch: 'full',
   },
 ];

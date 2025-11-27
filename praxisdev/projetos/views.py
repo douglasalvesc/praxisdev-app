@@ -1,16 +1,20 @@
-from django.views.generic import ListView, CreateView, DetailView
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import ListView, CreateView, DetailView, UpdateView, DeleteView
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
 from projetos.models import Projeto, Categoria, Tecnologia
 from .forms import FormularioProjeto,FormularioSolucao
-from .models import Solucao
+from .models import Projeto, Solucao
 from rest_framework import generics, filters
 from rest_framework.permissions import IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
-from .serializers import ProjetoSerializer, CategoriaSerializer
+from .serializers import CategoriaSerializer,ProjetoSerializer, ProjetoDetalheSerializer, SolucaoSerializer, TecnologiaSerializer
 from django.shortcuts import get_object_or_404, redirect
 from django.http import JsonResponse
 from django.contrib.auth.decorators import login_required
+from rest_framework.parsers import MultiPartParser, FormParser
+from rest_framework import generics, status
+from rest_framework.response import Response
+from .permissions import IsOwnerOrReadOnly
 
 class ListarProjetos(ListView):
     """
@@ -79,6 +83,33 @@ class DetalhesProjeto(DetailView):
         context['solucoes'] = self.object.solucoes.all().order_by('-data_envio')
         return context
 
+class MeusProjetos(LoginRequiredMixin, ListView):
+    model = Projeto
+    template_name = 'projetos/meus_projetos.html'
+    context_object_name = 'projetos'
+
+    def get_queryset(self):
+        return Projeto.objects.filter(criador=self.request.user).order_by('-data_criacao')
+
+class ProjetoUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Projeto
+    form_class = FormularioProjeto
+    template_name = 'projetos/criar_projeto.html'
+    success_url = reverse_lazy('meus-projetos')
+
+    def test_func(self):
+        projeto = self.get_object()
+        return self.request.user == projeto.criador
+
+class ProjetoDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    model = Projeto
+    template_name = 'projetos/confirmar_exclusao.html'
+    success_url = reverse_lazy('meus-projetos')
+
+    def test_func(self):
+        projeto = self.get_object()
+        return self.request.user == projeto.criador
+    
 @login_required
 def enviar_solucao(request, pk):
     projeto = get_object_or_404(Projeto, pk=pk)
@@ -127,3 +158,49 @@ class CategoriaListAPIView(generics.ListAPIView):
     # Útil para preencher os filtros no mobile
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
+    
+class ProjetoCreateAPIView(generics.CreateAPIView):
+    queryset = Projeto.objects.all()
+    serializer_class = ProjetoSerializer
+    permission_classes = (IsAuthenticated,)
+    parser_classes = (MultiPartParser, FormParser) # Habilita upload de arquivos
+
+    def perform_create(self, serializer):
+        # Define o criador como o usuário logado automaticamente
+        serializer.save(criador=self.request.user)
+
+class MeusProjetosAPIView(generics.ListAPIView):
+    serializer_class = ProjetoSerializer
+    permission_classes = (IsAuthenticated,)
+
+    def get_queryset(self):
+        return Projeto.objects.filter(criador=self.request.user).order_by('-data_criacao')
+
+class MeusProjetos(LoginRequiredMixin, ListView):
+    model = Projeto
+    template_name = 'projetos/meus_projetos.html'
+    context_object_name = 'projetos'
+
+    def get_queryset(self):
+        return Projeto.objects.filter(criador=self.request.user).order_by('-data_criacao')
+
+# 2. ATUALIZAÇÃO: Permitir Update (PUT/PATCH) e Destroy (DELETE) na view de detalhes
+class ProjetoDetailAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Projeto.objects.all()
+    serializer_class = ProjetoDetalheSerializer
+    # IsOwnerOrReadOnly garante que só o dono possa alterar/deletar
+    permission_classes = (IsAuthenticated, IsOwnerOrReadOnly)
+
+class SolucaoCreateAPIView(generics.CreateAPIView):
+    serializer_class = SolucaoSerializer
+    permission_classes = (IsAuthenticated,)
+
+    def perform_create(self, serializer):
+        projeto_id = self.kwargs.get('pk')
+        projeto = Projeto.objects.get(pk=projeto_id)
+        serializer.save(usuario=self.request.user, projeto=projeto)
+        
+class TecnologiaListAPIView(generics.ListAPIView):
+    queryset = Tecnologia.objects.all()
+    serializer_class = TecnologiaSerializer
+    permission_classes = (IsAuthenticated,)

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http'; // Importe HttpHeaders
 import { BehaviorSubject, tap } from 'rxjs';
 import { NavController } from '@ionic/angular';
 
@@ -7,9 +7,7 @@ import { NavController } from '@ionic/angular';
   providedIn: 'root'
 })
 export class AuthService {
-  // Mantém a base apontando para o app de autenticação
-  private apiUrl = 'http://192.168.100.5:8000/auth'; 
-  
+  private apiUrl = 'http://192.168.100.5:8000/auth'; // Verifique seu IP
   private _token = new BehaviorSubject<string | null>(null);
   
   constructor(private http: HttpClient, private navCtrl: NavController) {
@@ -23,12 +21,18 @@ export class AuthService {
     return this._token.value;
   }
 
+  // Helper para cabeçalho
+  private getHeaders() {
+    return new HttpHeaders({
+      'Authorization': `Token ${this.token}`
+    });
+  }
+
   isAuthenticated(): boolean {
     return !!this._token.value;
   }
 
   login(credentials: any) {
-    // ALTERADO: Agora chama /api/login/ ao invés de /token/
     return this.http.post(`${this.apiUrl}/api/login/`, credentials).pipe(
       tap((response: any) => {
         if (response.token) {
@@ -39,14 +43,28 @@ export class AuthService {
   }
 
   cadastro(dadosUsuario: any) {
-    // ALTERADO: Adicionado /api/ antes de cadastro
     return this.http.post(`${this.apiUrl}/api/cadastro/`, dadosUsuario);
   }
 
+  // ATUALIZADO: Logout com chamada ao Backend
   logout() {
+    // Tenta avisar o backend para destruir o token
+    if (this.token) {
+      this.http.post(`${this.apiUrl}/api/logout/`, {}, { headers: this.getHeaders() })
+        .subscribe({
+          next: () => console.log('Logout no servidor OK'),
+          error: (err) => console.warn('Erro logout servidor', err),
+          complete: () => this.limparSessao()
+        });
+    } else {
+      this.limparSessao();
+    }
+  }
+
+  private limparSessao() {
     localStorage.removeItem('auth_token');
     this._token.next(null);
-    this.navCtrl.navigateRoot('/home');
+    this.navCtrl.navigateRoot('/login');
   }
 
   private salvarToken(token: string) {

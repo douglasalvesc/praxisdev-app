@@ -1,0 +1,56 @@
+// Container do formulário
+.form-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 10px;
+    // Opcional: box-shadow se quiser destacar o formulário
+}
+
+// Estilização dos Itens (Inputs/Selects)
+.custom-item {
+    --background: #ffffff;       // Fundo branco
+    --color: #333333;            // Texto principal escuro
+    --border-color: #e0e0e0;     // Linha divisória suave
+    --placeholder-color: #999999;
+    --highlight-color-focused: #2F9E44; // Verde quando focado
+    
+    margin-bottom: 12px;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+
+    ion-label {
+        font-weight: 600;
+        color: #2F9E44 !important; // Rótulo verde
+        margin-bottom: 8px;
+    }
+}
+
+// Estilo do Upload de Arquivo
+.file-upload-box {
+    margin: 20px 0;
+    padding: 15px;
+    border: 2px dashed #cccccc;
+    border-radius: 8px;
+    text-align: center;
+    background-color: #fafafa;
+
+    ion-label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #666;
+    }
+
+    .file-input {
+        width: 100%;
+        color: #555;
+    }
+}
+
+// Botão
+.submit-btn {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    --border-radius: 8px;
+}

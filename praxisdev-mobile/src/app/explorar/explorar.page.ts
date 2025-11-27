@@ -1,12 +1,12 @@
-import { Component, OnInit, OnDestroy } from '@angular/core'; // Adicione OnDestroy
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, NavController, LoadingController } from '@ionic/angular';
+// Adicione ActionSheetController
+import { IonicModule, NavController, LoadingController, ActionSheetController } from '@ionic/angular'; 
 import { ApiService } from '../services/api.service';
+import { AuthService } from '../services/auth.service'; // Importe o AuthService
 import { addIcons } from 'ionicons';
-import { searchOutline, chevronForwardOutline } from 'ionicons/icons';
-
-// 1. Importações do RxJS necessárias
+import { searchOutline, chevronForwardOutline, personCircleOutline, logOutOutline } from 'ionicons/icons'; // Ícones novos
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
@@ -17,50 +17,74 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
   standalone: true,
   imports: [IonicModule, CommonModule, FormsModule]
 })
-export class ExplorarPage implements OnInit, OnDestroy { // Implemente OnDestroy
+export class ExplorarPage implements OnInit, OnDestroy {
   
   projetos: any[] = [];
   termoBusca: string = '';
   filtroDificuldade: string = 'Todos';
 
-  // 2. Criar o Subject (o "canal" de eventos) e a Subscription
   private searchSubject = new Subject<string>();
   private searchSubscription: Subscription | undefined;
 
   constructor(
     private apiService: ApiService,
+    private authService: AuthService, // Injete o AuthService
     private navCtrl: NavController,
-    private loadingCtrl: LoadingController
+    private loadingCtrl: LoadingController,
+    private actionSheetCtrl: ActionSheetController // Injete o ActionSheet
   ) {
-    addIcons({ searchOutline, chevronForwardOutline });
+    // Registre os novos ícones
+    addIcons({ searchOutline, chevronForwardOutline, personCircleOutline, logOutOutline });
   }
 
   ngOnInit() {
-    // 3. Configurar o Debounce (atraso)
     this.searchSubscription = this.searchSubject.pipe(
-      debounceTime(500), // Espera 500ms após o último caractere
-      distinctUntilChanged() // Só busca se o texto for diferente do anterior
+      debounceTime(500),
+      distinctUntilChanged()
     ).subscribe(() => {
-      // Quando passar o tempo, chama o carregamento real
       this.carregarProjetos(); 
     });
 
-    this.carregarProjetos(); // Carregamento inicial
+    this.carregarProjetos();
   }
 
-  // Boa prática: Limpar a memória quando sair da página
   ngOnDestroy() {
     if (this.searchSubscription) {
       this.searchSubscription.unsubscribe();
     }
   }
 
+  // --- NOVA FUNÇÃO PARA O BOTÃO DE PERFIL ---
+  async abrirOpcoesPerfil() {
+    const actionSheet = await this.actionSheetCtrl.create({
+      header: 'Minha Conta',
+      buttons: [
+        {
+          text: 'Sair (Logout)',
+          role: 'destructive',
+          icon: 'log-out-outline',
+          handler: () => {
+            this.authService.logout();
+          }
+        },
+        {
+          text: 'Cancelar',
+          role: 'cancel',
+          data: {
+            action: 'cancel',
+          },
+        },
+      ],
+    });
+
+    await actionSheet.present();
+  }
+  // ------------------------------------------
+
   async carregarProjetos() {
-    // Se quiser remover o loading "Carregando..." a cada letra digitada para ficar mais fluido,
-    // você pode comentar as linhas do loadingCtrl abaixo, ou usar um loading mais discreto (como uma barra de progresso).
-    
-    // const loading = await this.loadingCtrl.create({ message: 'Buscando...', duration: 2000 });
-    // await loading.present();
+    // ... seu código existente ...
+    const loading = await this.loadingCtrl.create({ message: 'Carregando...', duration: 1000 });
+    await loading.present();
 
     const filtros = {
       busca: this.termoBusca,
@@ -68,29 +92,33 @@ export class ExplorarPage implements OnInit, OnDestroy { // Implemente OnDestroy
     };
 
     this.apiService.getProjetos(filtros).subscribe({
-      next: (dados) => {
-        this.projetos = dados;
-        // if (loading) loading.dismiss();
+      next: (dados: any) => {
+        if (dados && dados.results) {
+          this.projetos = dados.results;
+        } else if (Array.isArray(dados)) {
+          this.projetos = dados;
+        } else {
+          this.projetos = [];
+        }
+        loading.dismiss();
       },
       error: (erro) => {
-        console.error('Erro ao buscar projetos:', erro);
-        // if (loading) loading.dismiss();
+        console.error(erro);
+        loading.dismiss();
       }
     });
   }
 
-  // 4. Alterar o método chamado pelo HTML
   filtrarProjetos() {
-    // Ao invés de chamar a API direto, enviamos o texto para o "canal" do RxJS
     this.searchSubject.next(this.termoBusca);
   }
 
   setFiltro(valor: string) {
     this.filtroDificuldade = valor;
-    this.carregarProjetos(); // Filtros de botão podem ser imediatos
+    this.carregarProjetos();
   }
 
   abrirProjeto(projeto: any) {
-    console.log('Projeto selecionado:', projeto.id);
+    this.navCtrl.navigateForward(`/app/projeto/${projeto.id}`);
   }
 }

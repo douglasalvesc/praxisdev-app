@@ -1,13 +1,44 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>meus-projetos</ion-title>
+<ion-header class="ion-no-border">
+  <ion-toolbar color="success">
+    <ion-title>Meus Projetos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">meus-projetos</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding bg-light">
+  
+  <div *ngIf="projetos.length > 0; else emptyState">
+    <ion-card *ngFor="let projeto of projetos" class="my-project-card">
+      <div class="card-content">
+        <h2 class="project-title">{{ projeto.titulo }}</h2>
+        <div class="badges">
+          <ion-badge color="medium">{{ projeto.categoria?.nome }}</ion-badge>
+          <ion-badge [color]="getCorDificuldade(projeto.dificuldade)">{{ projeto.dificuldade }}</ion-badge>
+        </div>
+        <p class="date">Criado em {{ projeto.data_criacao | date:'dd/MM/yyyy' }}</p>
+      </div>
+
+      <div class="actions">
+        <!-- Botão Editar -->
+        <ion-button fill="clear" color="primary" (click)="editarProjeto(projeto)">
+          <ion-icon slot="start" name="create-outline"></ion-icon>
+          Editar
+        </ion-button>
+        
+        <!-- Botão Excluir -->
+        <ion-button fill="clear" color="danger" (click)="confirmarExclusao(projeto)">
+          <ion-icon slot="start" name="trash-outline"></ion-icon>
+          Excluir
+        </ion-button>
+      </div>
+    </ion-card>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-container">
+      <ion-icon name="folder-open-outline" class="empty-icon"></ion-icon>
+      <h3>Você ainda não tem projetos.</h3>
+      <ion-button routerLink="/app/criar" color="success" class="mt-3">Criar meu primeiro projeto</ion-button>
+    </div>
+  </ng-template>
+
 </ion-content>

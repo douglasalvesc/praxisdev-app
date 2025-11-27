@@ -27,7 +27,7 @@
 
                     <nav class="d-none d-md-flex align-items-center gap-4">
                         <a href="{% url 'listar-projetos' %}" class="nav-link-custom">Projetos</a>
-                        <a href="#" class="nav-link-custom">Meu Dashboard</a>
+                        <a href="{% url 'meus-projetos' %}" class="nav-link-custom">Meus projetos</a>
                         <a href="{% url 'criar-projeto' %}" class="nav-link-custom">
                             <span>+</span> Criar Projeto
                         </a>
@@ -43,12 +43,12 @@
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="dropdownUser1">
-                        <li><a class="dropdown-item" href="#">Meu Perfil</a></li>
-                        <li><a class="dropdown-item" href="#">Configurações</a></li>
                         <li>
-                            <hr class="dropdown-divider">
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item text-danger">Sair</button>
+                            </form>
                         </li>
-                        <li><a class="dropdown-item text-danger" href="#">Sair</a></li>
                     </ul>
                 </div>
             </div>

@@ -1,5 +1,13 @@
 <ion-header class="ion-no-border">
   <ion-toolbar class="header-toolbar">
+    
+    <!-- Botão de Perfil na Esquerda ou Direita -->
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirOpcoesPerfil()" color="medium">
+        <ion-icon name="person-circle-outline" style="font-size: 28px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+
     <div class="header-top">
       <img src="assets/imagens/logo-praxis-preta.png" class="header-logo" alt="PraxisDev">
     </div>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block titulo %}Confirmar Exclusão - {{ block.super }}{% endblock %}
+
+{% block conteudo %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Confirmar Exclusão</h3>
+                </div>
+                <div class="card-body">
+                    <p>Você tem certeza que deseja excluir o projeto "{{ object.titulo }}"?</p>
+                    <p class="text-danger">Esta ação não poderá ser desfeita.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <button type-="submit" class="btn btn-danger">Confirmar Exclusão</button>
+                        <a href="{% url 'meus-projetos' %}" class="btn btn-secondary">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

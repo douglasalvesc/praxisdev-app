@@ -1,0 +1,67 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <!-- Se for edição, volta para Meus Projetos, senão para Explorar -->
+      <ion-back-button [defaultHref]="modoEdicao ? '/app/meus-projetos' : '/app/explorar'" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <!-- Título Dinâmico -->
+    <ion-title>{{ modoEdicao ? 'Editar Projeto' : 'Novo Projeto' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding bg-light">
+  <div class="form-container">
+    <form (ngSubmit)="salvarProjeto()">
+      <!-- ... (Campos do formulário iguais aos anteriores) ... -->
+      
+      <!-- Campos Título, Categoria, Dificuldade, Tecnologias, Descrição, Requisitos, Upload... (Mantenha o HTML que você já tem) -->
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Título do Projeto</ion-label>
+        <ion-input [(ngModel)]="form.titulo" name="titulo" placeholder="Ex: E-commerce com Python"></ion-input>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Categoria</ion-label>
+        <ion-select [(ngModel)]="form.categoria" name="categoria" placeholder="Selecione uma categoria">
+          <ion-select-option *ngFor="let cat of categorias" [value]="cat.id">{{ cat.nome }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Dificuldade</ion-label>
+        <ion-select [(ngModel)]="form.dificuldade" name="dificuldade">
+          <ion-select-option value="Iniciante">Iniciante</ion-select-option>
+          <ion-select-option value="Intermediário">Intermediário</ion-select-option>
+          <ion-select-option value="Avançado">Avançado</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Tecnologias</ion-label>
+        <ion-select [(ngModel)]="form.tecnologias" name="tecnologias" multiple="true" placeholder="Escolha as tecnologias">
+          <ion-select-option *ngFor="let tec of tecnologias" [value]="tec.id">{{ tec.nome }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Descrição Completa</ion-label>
+        <ion-textarea [(ngModel)]="form.descricao" name="descricao" rows="6"></ion-textarea>
+      </ion-item>
+
+      <ion-item class="custom-item">
+        <ion-label position="stacked">Requisitos</ion-label>
+        <ion-textarea [(ngModel)]="form.requisitos" name="requisitos" rows="3"></ion-textarea>
+      </ion-item>
+
+      <div class="file-upload-box">
+        <ion-label color="medium">Imagem de Capa</ion-label>
+        <input type="file" (change)="onFileSelected($event)" class="file-input" accept="image/*">
+      </div>
+
+      <ion-button expand="block" type="submit" class="submit-btn" color="success">
+        {{ modoEdicao ? 'SALVAR ALTERAÇÕES' : 'PUBLICAR PROJETO' }}
+      </ion-button>
+
+    </form>
+  </div>
+</ion-content>

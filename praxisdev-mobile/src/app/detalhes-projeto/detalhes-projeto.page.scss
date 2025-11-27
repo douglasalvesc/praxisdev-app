@@ -1,0 +1,112 @@
+// Título principal
+.project-title {
+    font-weight: 800;
+    color: #222222; // Preto quase absoluto
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+// Badges (Categoria e Dificuldade)
+.badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+// Texto descritivo geral
+.text-justify {
+    text-align: justify;
+    line-height: 1.6;
+    color: #444444; // Cinza escuro para leitura
+    font-size: 0.95rem;
+}
+
+// CAIXA DE REQUISITOS (Onde estava o problema do texto branco)
+.req-box {
+    background: #f4f5f8; // Fundo cinza claro
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid var(--ion-color-success); // Borda verde
+    margin-top: 20px;
+    
+    // Força a cor do texto dentro da caixa
+    color: #333333 !important; 
+    
+    h4 {
+        margin-top: 0;
+        color: #2F9E44; // Título verde
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    p {
+        margin-bottom: 0;
+        color: #333333 !important; // Texto preto forçado
+    }
+}
+
+// Chips de Tecnologias
+.techs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+// Botão "Enviar Solução" (Correção da visibilidade)
+.btn-outline-dark {
+    --color: #333333 !important;       // Texto escuro
+    --border-color: #333333 !important; // Borda escura
+    --background: transparent;
+}
+
+// Lista de Soluções
+ion-item {
+    --background: #ffffff;
+    --color: #333333;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+    h2 {
+        font-weight: bold;
+        color: #2F9E44; // Nome do usuário em verde
+    }
+    
+    p {
+        color: #666666;
+    }
+}
+
+// Avatar na lista
+ion-avatar {
+    border: 2px solid #eee;
+}
+
+.custom-segment {
+    background: #e0e0e0; // Fundo cinza para a barra
+    border-radius: 8px;
+    padding: 4px;
+
+    ion-segment-button {
+        // Estado NÃO SELECIONADO
+        --color: #000000 !important;         // Texto Preto
+        color: #000000 !important;           // Força cor preta
+        font-weight: 500;
+
+        // Estado SELECIONADO
+        --color-checked: #ffffff !important; // Texto Branco
+        --indicator-color: #2F9E44 !important; // Fundo Verde (Sucesso)
+    }
+
+    /* Força bruta caso o Ionic tente sobrescrever o label */
+    ion-segment-button:not(.segment-button-checked) ion-label {
+        color: #000000 !important;
+    }
+
+    ion-segment-button.segment-button-checked ion-label {
+        color: #ffffff !important;
+    }
+}

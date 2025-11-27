@@ -59,7 +59,7 @@ export class LoginPage implements OnInit {
       next: () => {
         loading.dismiss();
         // Redireciona para explorar após login sucesso
-        this.navCtrl.navigateRoot('/explorar');
+        this.navCtrl.navigateRoot('/app/explorar');
       },
       error: async (err: any) => {
         loading.dismiss();
