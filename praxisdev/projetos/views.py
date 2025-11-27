@@ -7,7 +7,7 @@ class ListarProjetos(ListView):
     """
     model = Projeto
     context_object_name = 'lista_projetos'
-    template_name = 'projetos/explore_projects.html'
+    template_name = 'projetos/explorar_projetos.html'
     paginate_by = 6
 
     def get_queryset(self):

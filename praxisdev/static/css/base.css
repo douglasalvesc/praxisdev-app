@@ -1,0 +1,35 @@
+/* Reset básico e Fontes */
+body {
+    background-color: #FFFFFF;
+    color: #333333;
+    font-family: 'Montserrat';
+    min-height: 100vh;
+}
+
+/* --- Header --- */
+.header {
+    background-color: #2F9E44; /* Verde Sólido */
+    border-bottom: 1px solid #258538;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header-logo-img {
+    max-height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Links de Navegação */
+.nav-link-custom {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+}
+
+.nav-link-custom:hover {
+    color: #FFFFFF;
+}
