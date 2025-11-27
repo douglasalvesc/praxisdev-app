@@ -7,13 +7,12 @@ import { NavController } from '@ionic/angular';
   providedIn: 'root'
 })
 export class AuthService {
-  // ATENÇÃO: Confirme se este é o IP correto da sua máquina no momento
+  // Mantém a base apontando para o app de autenticação
   private apiUrl = 'http://192.168.100.5:8000/auth'; 
   
   private _token = new BehaviorSubject<string | null>(null);
   
   constructor(private http: HttpClient, private navCtrl: NavController) {
-    // Tenta recuperar token salvo ao abrir o app
     const savedToken = localStorage.getItem('auth_token');
     if (savedToken) {
       this._token.next(savedToken);
@@ -29,23 +28,19 @@ export class AuthService {
   }
 
   login(credentials: any) {
-    // A URL continua a mesma, mas a resposta mudou
-    return this.http.post(`${this.apiUrl}/token/`, credentials).pipe(
+    // ALTERADO: Agora chama /api/login/ ao invés de /token/
+    return this.http.post(`${this.apiUrl}/api/login/`, credentials).pipe(
       tap((response: any) => {
-        // ATENÇÃO: Mudou de 'access' para 'token'
         if (response.token) {
           this.salvarToken(response.token);
-          
-          // Opcional: Você pode salvar o ID do usuário também se precisar
-          // localStorage.setItem('user_id', response.user_id);
         }
       })
     );
   }
 
   cadastro(dadosUsuario: any) {
-    // Rota ajustada para /cadastro/ (sem /api antes, conforme sua estrutura provável)
-    return this.http.post(`${this.apiUrl}/cadastro/`, dadosUsuario);
+    // ALTERADO: Adicionado /api/ antes de cadastro
+    return this.http.post(`${this.apiUrl}/api/cadastro/`, dadosUsuario);
   }
 
   logout() {

@@ -3,6 +3,8 @@
 {% block content %}
     <form method="post">
         {% csrf_token %}
+        
+        <input type="hidden" name="next" value="{% url 'listar-projetos' %}" />
 
         <div class="input-group mb-3">
             <span class="input-group-text"><i class="bi bi-person"></i></span>
