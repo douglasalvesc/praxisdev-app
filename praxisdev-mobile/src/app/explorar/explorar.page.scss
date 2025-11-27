@@ -6,27 +6,32 @@ $text-dark: #333;
 /* --- Header e Toolbar --- */
 .header-toolbar {
   --background: #ffffff;
-  padding-top: 10px;
-  padding-bottom: 5px;
+  /* AUMENTO DO ESPAÇO NO TOPO */
+  padding-top: 50px; 
+  padding-bottom: 10px;
 }
 
 .header-top {
-  padding: 0 16px;
-  margin-bottom: 10px;
+  /* CENTRALIZAÇÃO DA LOGO */
+  display: flex;
+  justify-content: center; /* Alinha no centro horizontalmente */
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px; /* Espaço entre a logo e a barra de busca */
 }
 
 .header-logo {
-  height: 28px; /* Ajuste conforme necessário */
+  height: 35px; /* Tamanho ajustado da logo */
   display: block;
 }
 
-/* --- Barra de Busca --- */
+/* --- Barra de Busca (Mantendo a correção da cor do texto) --- */
 .custom-search {
   --background: #f1f3f5;
-  --color: #333333 !important;       
+  --color: #333333 !important;
   --placeholder-color: #868e96;
   --icon-color: #2F9E44;
-  --cancel-button-color: #333333;       
+  --cancel-button-color: #333333;
   --border-radius: 12px;
   --box-shadow: none;
   padding: 0 16px;
