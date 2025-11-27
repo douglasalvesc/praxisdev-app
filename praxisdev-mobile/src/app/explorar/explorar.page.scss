@@ -1,0 +1,192 @@
+/* --- Variáveis --- */
+$praxis-green: #2F9E44;
+$bg-light: #f4f6f8;
+$text-dark: #333;
+
+/* --- Header e Toolbar --- */
+.header-toolbar {
+  --background: #ffffff;
+  padding-top: 10px;
+  padding-bottom: 5px;
+}
+
+.header-top {
+  padding: 0 16px;
+  margin-bottom: 10px;
+}
+
+.header-logo {
+  height: 28px; /* Ajuste conforme necessário */
+  display: block;
+}
+
+/* --- Barra de Busca --- */
+.custom-search {
+  --background: #f1f3f5;
+  --color: #333333 !important;       
+  --placeholder-color: #868e96;
+  --icon-color: #2F9E44;
+  --cancel-button-color: #333333;       
+  --border-radius: 12px;
+  --box-shadow: none;
+  padding: 0 16px;
+}
+
+/* --- Filtros (Chips) --- */
+.filters-toolbar {
+  --background: #ffffff;
+  --min-height: 50px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filters-scroll {
+  display: flex;
+  overflow-x: auto;
+  padding: 5px 16px 15px 16px;
+  gap: 10px;
+  
+  /* Esconde barra de rolagem */
+  scrollbar-width: none; 
+  &::-webkit-scrollbar { display: none; }
+}
+
+.filter-chip {
+  padding: 6px 16px;
+  border-radius: 20px;
+  background-color: #f1f3f5;
+  color: #666;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.filter-chip.active {
+  background-color: $praxis-green;
+  color: white;
+  box-shadow: 0 4px 6px rgba(47, 158, 68, 0.2);
+}
+
+/* --- Conteúdo --- */
+ion-content {
+  --background: #f8f9fa;
+}
+
+.content-wrapper {
+  padding: 20px 16px;
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin-bottom: 15px;
+  margin-top: 0;
+}
+
+/* --- Card do Projeto --- */
+.project-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.03);
+  transition: transform 0.1s;
+}
+
+.project-card:active {
+  transform: scale(0.98);
+}
+
+.card-image {
+  height: 140px;
+  background-color: #e9ecef;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.badge-difficulty {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(255,255,255,0.9);
+  text-transform: uppercase;
+}
+
+.badge-difficulty.iniciante { color: $praxis-green; }
+.badge-difficulty.intermediário { color: #f59f00; }
+.badge-difficulty.avançado { color: #fa5252; }
+
+.card-body {
+  padding: 16px;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  
+  /* Limita a 2 linhas */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f3f5;
+  padding-top: 12px;
+}
+
+.tech-stack {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tech-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ccc;
+}
+.tech-dot.python { background-color: #3572A5; }
+
+.tech-text {
+  font-size: 0.75rem;
+  color: #888;
+  font-weight: 500;
+}
+
+.arrow-icon {
+  color: $praxis-green;
+  font-size: 1.2rem;
+}
+
+/* --- Empty State --- */
+.empty-state {
+  text-align: center;
+  margin-top: 50px;
+  color: #adb5bd;
+}
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}

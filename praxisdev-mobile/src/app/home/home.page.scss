@@ -1,0 +1,35 @@
+.container-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.logo-img {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: var(--praxis-green);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.button-group {
+  width: 100%;
+  padding: 0 20px;
+}
+
+.btn-primary {
+  --background: var(--praxis-green);
+  --color: #fff;
+  margin-bottom: 10px;
+}
+
+.btn-secondary {
+  --border-color: var(--praxis-green);
+  --color: var(--praxis-green);
+}

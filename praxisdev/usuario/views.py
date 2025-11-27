@@ -1,16 +1,22 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.views import LoginView
-from django.views.generic import ListView, UpdateView, CreateView, DeleteView, TemplateView
-from .forms import CadastroForm
+from django.views.generic import CreateView
+from .forms import CadastroForm, LoginForm
 from django.urls import reverse_lazy
-from .forms import LoginForm
 from django.contrib.auth import login
+from rest_framework import generics
+from rest_framework.permissions import AllowAny
+from .serializers import UserSerializer
+from django.contrib.auth.models import User
+from rest_framework.authtoken.views import ObtainAuthToken
+from rest_framework.authtoken.models import Token
+from rest_framework.response import Response
 
 class Login(LoginView):
     def get(self, request):
         if request.user.is_authenticated:
             return redirect('listar-projetos')
-        
+
         form = LoginForm()
         return render(request, 'autenticacao/login.html', {'form': form})
 
@@ -21,7 +27,7 @@ class Login(LoginView):
             user = form.get_user()
             login(request, user)
             return redirect('listar-projetos')
-        
+
         messages.error(request, 'Usuário ou senha inválidos.') 
         return render(request, 'autenticacao/login.html', {'form': form})
 
@@ -30,3 +36,23 @@ class CadastrarUsuario(CreateView):
     template_name = 'autenticacao/cadastro.html'
     success_url = reverse_lazy('login')
 
+class RegisterAPIView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    permission_classes = (AllowAny,)
+    serializer_class = UserSerializer
+
+class CustomLoginAPI(ObtainAuthToken):
+    def post(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data,
+                                           context={'request': request})
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data['user']
+        
+        token, created = Token.objects.get_or_create(user=user)
+        
+        return Response({
+            'token': token.key,
+            'user_id': user.pk,
+            'username': user.username,
+            'email': user.email
+        })

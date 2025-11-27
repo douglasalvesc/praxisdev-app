@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="dark"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" style="background-color: #f8f9fa;"> <!-- Temporário para teste -->
+  <div class="auth-container">
+    <img src="assets/imagens/logo-praxis-preta.png" alt="Logo" class="small-logo">
+
+    <form (ngSubmit)="login()">
+      <!-- Usuário -->
+      <div class="input-wrapper">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="credentials.username" name="username" placeholder="Nome de usuário" type="text"></ion-input>
+      </div>
+
+      <!-- Senha -->
+      <div class="input-wrapper">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="credentials.password" name="password" placeholder="Senha" type="password"></ion-input>
+      </div>
+
+      <ion-button expand="block" type="submit" class="btn-submit mt-4">
+        ENTRAR
+      </ion-button>
+    </form>
+
+    <p class="footer-text">
+      Não tem uma conta? <span class="link" routerLink="/cadastro">Criar Conta</span>
+    </p>
+  </div>
+</ion-content>
+
+<style>
+  .auth-container {
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .small-logo {
+    max-height: 60px;
+    margin-bottom: 3rem;
+  }
+  .input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    padding: 0 10px;
+  }
+  .input-icon {
+    font-size: 1.2rem;
+    color: #6c757d;
+    margin-right: 8px;
+  }
+  ion-input {
+    --padding-start: 5px;
+  }
+  .btn-submit {
+    --background: #2F9E44;
+    margin-top: 2rem;
+    font-weight: bold;
+  }
+  .footer-text {
+    margin-top: 2rem;
+    color: #666;
+  }
+  .link {
+    color: #2F9E44;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="header-toolbar">
+    <div class="header-top">
+      <img src="assets/imagens/logo-praxis-preta.png" class="header-logo" alt="PraxisDev">
+    </div>
+    
+    <ion-searchbar 
+      placeholder="Buscar projetos..." 
+      class="custom-search"
+      [(ngModel)]="termoBusca"
+      (ionInput)="filtrarProjetos()">
+    </ion-searchbar>
+  </ion-toolbar>
+
+  <ion-toolbar class="filters-toolbar">
+    <div class="filters-scroll">
+      <div class="filter-chip" 
+           [class.active]="filtroDificuldade === 'Todos'"
+           (click)="setFiltro('Todos')">
+        Todos
+      </div>
+      <div class="filter-chip" 
+           [class.active]="filtroDificuldade === 'Iniciante'"
+           (click)="setFiltro('Iniciante')">
+        Iniciante
+      </div>
+      <div class="filter-chip" 
+           [class.active]="filtroDificuldade === 'Intermediário'"
+           (click)="setFiltro('Intermediário')">
+        Intermediário
+      </div>
+      <div class="filter-chip" 
+           [class.active]="filtroDificuldade === 'Avançado'"
+           (click)="setFiltro('Avançado')">
+        Avançado
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="bg-light">
+  
+  <div class="content-wrapper">
+    <h2 class="section-title">Projetos Disponíveis</h2>
+
+    <div *ngFor="let projeto of projetos" class="project-card" (click)="abrirProjeto(projeto)">
+      
+      <div class="card-image" [style.backgroundImage]="'url(' + (projeto.imagem_url || 'assets/placeholder.png') + ')'">
+        <span class="badge-difficulty" [ngClass]="projeto.dificuldade.toLowerCase()">
+          {{ projeto.dificuldade }}
+        </span>
+      </div>
+
+      <div class="card-body">
+        <h3 class="card-title">{{ projeto.titulo }}</h3>
+        <p class="card-desc">{{ projeto.descricao }}</p>
+        
+        <div class="card-footer">
+          <div class="tech-stack">
+            <span class="tech-dot python"></span>
+            <span class="tech-text">Python</span>
+          </div>
+          <div class="arrow-icon">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="projetos.length === 0" class="empty-state">
+      <ion-icon name="search-outline" class="empty-icon"></ion-icon>
+      <p>Nenhum projeto encontrado.</p>
+    </div>
+
+  </div>
+</ion-content>

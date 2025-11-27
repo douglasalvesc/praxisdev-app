@@ -1,0 +1,56 @@
+.auth-container {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.small-logo {
+  max-height: 60px;
+  margin-bottom: 3rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  padding: 0 10px;
+  height: 50px;
+}
+
+.input-icon {
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin-right: 8px;
+}
+
+/* CORREÇÃO AQUI: Forçando a cor do texto e placeholder */
+ion-input {
+  --padding-start: 5px;
+  --background: transparent;
+  --color: #333333 !important;           /* Texto preto/cinza */
+  --placeholder-color: #666666 !important; /* Placeholder cinza */
+}
+
+/* CORREÇÃO AQUI: Forçando o texto do botão para branco */
+.btn-submit {
+  --background: #2F9E44;
+  --color: #ffffff !important; /* Texto branco */
+  margin-top: 2rem;
+  font-weight: bold;
+  height: 45px;
+  --border-radius: 8px;
+}
+
+.footer-text {
+  margin-top: 2rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.link {
+  color: #2F9E44;
+  font-weight: 600;
+  text-decoration: none;
+}

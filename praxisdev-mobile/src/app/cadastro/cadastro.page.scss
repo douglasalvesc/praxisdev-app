@@ -1,0 +1,63 @@
+.auth-container {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.page-title {
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  padding: 0 10px;
+  height: 50px;
+}
+
+.input-icon {
+  font-size: 1.2rem;
+  color: #6c757d;
+  margin-right: 8px;
+}
+
+/* CORREÇÃO AQUI: Texto do input escuro */
+ion-input {
+  --padding-start: 5px;
+  --background: transparent;
+  --color: #333333 !important;
+  --placeholder-color: #666666 !important;
+}
+
+/* CORREÇÃO AQUI: Texto do botão branco */
+.btn-submit {
+  --background: #2F9E44;
+  --color: #ffffff !important;
+  --border-radius: 8px;
+  margin-top: 2rem;
+  font-weight: bold;
+  height: 45px;
+}
+
+.footer-text {
+  margin-top: 2rem;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.link {
+  color: #2F9E44;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,42 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="dark"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="auth-container">
+    
+    <h2 class="page-title">Crie sua conta</h2>
+    <p class="page-subtitle">Preencha os dados para começar</p>
+
+    <form (ngSubmit)="register()">
+      
+      <div class="input-wrapper">
+        <ion-icon name="person-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="form.username" name="username" placeholder="Nome de usuário" type="text"></ion-input>
+      </div>
+
+      <div class="input-wrapper">
+        <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="form.email" name="email" placeholder="Email" type="email"></ion-input>
+      </div>
+
+      <div class="input-wrapper">
+        <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+        <ion-input [(ngModel)]="form.password" name="password" placeholder="Senha" type="password"></ion-input>
+      </div>
+
+      <ion-button expand="block" type="submit" class="btn-submit">
+        CADASTRAR
+      </ion-button>
+    </form>
+
+    <p class="footer-text">
+      Já tem uma conta? <span class="link" routerLink="/login">Fazer Login</span>
+    </p>
+
+  </div>
+</ion-content>

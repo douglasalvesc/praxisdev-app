@@ -1,5 +1,9 @@
 from django.views.generic import ListView
 from projetos.models import Projeto, Categoria, Tecnologia
+from rest_framework import generics, filters
+from rest_framework.permissions import IsAuthenticated
+from django_filters.rest_framework import DjangoFilterBackend
+from .serializers import ProjetoSerializer, CategoriaSerializer
 
 class ListarProjetos(ListView):
     """
@@ -39,3 +43,20 @@ class ListarProjetos(ListView):
         context['filtro_ativo_busca'] = self.request.GET.get('busca', '')
         context['total_projetos'] = Projeto.objects.count()
         return context
+
+# View exclusiva para API de Listagem de Projetos Mobile
+class ProjetoListAPIView(generics.ListAPIView):
+    serializer_class = ProjetoSerializer
+    permission_classes = (IsAuthenticated,) # Ou AllowAny se quiser público
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter]
+    search_fields = ['titulo', 'descricao', 'tecnologias__nome']
+    filterset_fields = ['dificuldade', 'categoria__nome']
+
+    def get_queryset(self):
+        # Lógica para obter os projetos
+        return Projeto.objects.all()
+
+class CategoriaListAPIView(generics.ListAPIView):
+    # Útil para preencher os filtros no mobile
+    queryset = Categoria.objects.all()
+    serializer_class = CategoriaSerializer
