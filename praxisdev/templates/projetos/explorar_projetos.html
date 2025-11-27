@@ -4,7 +4,7 @@
 {% block titulo %}Explore Projetos - PraxisDev{% endblock %}
 
 {% block css_local %}
-    <link rel="stylesheet" href="{% static 'css/explorar_projetos.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'css/explorar_projetos.css' %}?v=2">
 {% endblock %}
 
 {% block conteudo %}
@@ -31,25 +31,20 @@
     <div class="d-flex align-items-center gap-3 flex-wrap">
         <div class="d-flex align-items-center gap-2">
             <i class="fas fa-filter text-secondary"></i>
-            <span class="text-secondary fw-medium">Filtrar por:</span>
+            <span class="text-secondary fw-medium">Filtrar por Dificuldade:</span>
         </div>
-
-        <div class="d-flex gap-2 flex-wrap" id="categoryFilters">
-            {% for categoria in categorias %}
-            <a href="{% url 'listar-projetos' %}?categoria={{ categoria.nome }}&dificuldade={{ filtro_ativo_dificuldade }}"
-                class="filter-btn btn {% if filtro_ativo_categoria == categoria.nome %}active{% endif %}">{{
-                categoria.nome }}</a>
-            {% endfor %}
-        </div>
-
-        <div style="height: 1.5rem; width: 1px; background-color: #e5e7eb;"></div>
 
         <div class="d-flex gap-2 flex-wrap" id="difficultyFilters">
-            <a href="{% url 'listar-projetos' %}?categoria={{ filtro_ativo_categoria }}&dificuldade=Todos"
-                class="filter-btn btn {% if filtro_ativo_dificuldade == 'Todos' %}active{% endif %}">Todos</a>
+            <a href="{% url 'listar-projetos' %}?dificuldade=Todos"
+                class="filter-btn btn {% if filtro_ativo_dificuldade == 'Todos' %}active{% endif %}">
+                Todos
+            </a>
+
             {% for value, label in dificuldades %}
-            <a href="{% url 'listar-projetos' %}?categoria={{ filtro_ativo_categoria }}&dificuldade={{ value }}"
-                class="filter-btn btn {% if filtro_ativo_dificuldade == value %}active{% endif %}">{{ label }}</a>
+            <a href="{% url 'listar-projetos' %}?dificuldade={{ value }}"
+                class="filter-btn btn {% if filtro_ativo_dificuldade == value %}active{% endif %}">
+                {{ label }}
+            </a>
             {% endfor %}
         </div>
     </div>
@@ -70,38 +65,48 @@
         {% for projeto in lista_projetos %}
         <div class="col-12 col-md-6 col-lg-4">
             <div class="project-card">
-                <div class="project-image {{ projeto.classe_css_imagem }}">
-                    <span class="difficulty-badge difficulty-{{ projeto.dificuldade }}">
-                        {{ projeto.dificuldade }}
-                    </span>
-                    <span class="category-badge">
-                        {{ projeto.categoria.nome }}
-                    </span>
+                
+                <div class="project-image-container">
+                    {% if projeto.imagem_capa %}
+                        <img src="{{ projeto.imagem_capa.url }}" alt="{{ projeto.titulo }}" class="project-img">
+                    {% else %}
+                        <div class="project-placeholder {{ projeto.classe_css_imagem }}">
+                            <i class="fas fa-code fa-3x text-white opacity-50"></i>
+                        </div>
+                    {% endif %}
+
+                    <div class="card-badges">
+                        <span class="badge-category shadow-sm">
+                            {{ projeto.categoria.nome }}
+                        </span>
+                        <span class="difficulty-badge difficulty-{{ projeto.dificuldade }}">
+                            {{ projeto.dificuldade }}
+                        </span>
+                    </div>
                 </div>
 
-                <div class="p-4">
-                    <h3 class="project-title">{{ projeto.titulo }}</h3>
-                    <p class="project-description">{{ projeto.descricao }}</p>
+                <div class="p-4 d-flex flex-column flex-grow-1">
+                    <h3 class="project-title mb-2">{{ projeto.titulo }}</h3>
+                    
+                    <p class="project-description text-muted small mb-3 flex-grow-1">
+                        {{ projeto.descricao|striptags|truncatechars:120 }}
+                    </p>
 
-                    <div class="mb-3">
-                        {% for tec in projeto.tecnologias.all %}
-                        <span class="project-tag">{{ tec.nome }}</span>
+                    <div class="mb-4">
+                        {% for tec in projeto.tecnologias.all|slice:":4" %}
+                        <span class="project-tag small border px-2 py-1 rounded me-1 bg-light text-secondary">
+                            {{ tec.nome }}
+                        </span>
                         {% endfor %}
+                        {% if projeto.tecnologias.count > 4 %}
+                            <span class="small text-muted">+{{ projeto.tecnologias.count|add:"-4" }}</span>
+                        {% endif %}
                     </div>
 
-                    <div class="project-stats">
-                        <div class="d-flex gap-3 text-secondary">
-                            <div class="stat-item">
-                                <i class="fas fa-layer-group"></i>
-                                <span>{{ projeto.etapas }} etapas</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button class="btn-start-project">
-                        Começar Projeto
-                        <i class="fas fa-chevron-right chevron-icon"></i>
-                    </button>
+                    <a href="{% url 'detalhes-projeto' projeto.id %}" class="btn-start-project mt-auto">
+                        Ver Detalhes
+                        <i class="fas fa-chevron-right ms-2 small"></i>
+                    </a>
                 </div>
             </div>
         </div>
