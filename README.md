@@ -4,7 +4,7 @@ Onde a teoria encontra o código.
 
 ## Sobre o Projeto
 
-PraxisDev é uma plataforma web desenvolvida em Django com o objetivo de ajudar desenvolvedores a aprimorarem suas habilidades através da construção de projetos práticos. A plataforma oferece um guia estruturado com trilhas de desafios para a construção de diversas aplicações.
+PraxisDev é uma plataforma web e mobile desenvolvida em Django com o objetivo de ajudar desenvolvedores a aprimorarem suas habilidades através da construção de projetos práticos. A plataforma oferece um guia estruturado com trilhas de desafios para a construção de diversas aplicações.
 
 ---
 
