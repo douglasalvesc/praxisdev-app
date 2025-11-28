@@ -11,5 +11,6 @@ PraxisDev é uma plataforma web e mobile desenvolvida em Django com o objetivo d
 ## Tecnologias Utilizadas
 
 * **Backend:** Python 3, Django 5
-* **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5
+* **Web Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5
+* **Mobile Frontend:** Ionic, Angular, TypeScript, HTML, SCSS
 * **Banco de Dados:** SQLite3 (em desenvolvimento)
